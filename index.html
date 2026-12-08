@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Futuro amor?</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100dvh;
+      background: linear-gradient(135deg, #ff758c 0%, #ff9a9e 50%, #fecfef 100%);
+      overflow: hidden;
+      padding: 20px;
+      position: relative;
+    }
+
+    .bg-heart {
+      position: fixed;
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 2rem;
+      animation: float 6s infinite ease-in-out;
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(10deg); }
+    }
+
+    .card {
+      background: linear-gradient(160deg, #fff0f5 0%, #ffe4ee 55%, #ffd1e3 100%);
+      border: 2px solid #ff9ec4;
+      padding: 36px 28px;
+      border-radius: 28px;
+      box-shadow: 0 20px 45px rgba(190, 24, 93, 0.25), inset 0 0 20px rgba(255, 255, 255, 0.7);
+      text-align: center;
+      max-width: 400px;
+      width: 100%;
+      z-index: 5;
+    }
+
+    .emoji-topo {
+      font-size: 3.3rem;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    h1 {
+      color: #831843;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+
+    p.aviso {
+      color: #be185d;
+      background-color: rgba(255, 255, 255, 0.8);
+      border: 1px solid #f9a8d4;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    p.aviso.visivel {
+      opacity: 1;
+    }
+
+    .botoes {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      min-height: 50px;
+    }
+
+    button {
+      padding: 13px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #btnSim {
+      background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+      color: white;
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #btnSim:hover {
+      transform: translateY(-2px) scale(1.05);
+    }
+
+    #btnNao {
+      background: linear-gradient(135deg, #f472b6 0%, #e11d48 100%);
+      color: white;
+      box-shadow: 0 6px 15px rgba(225, 29, 72, 0.3);
+      z-index: 9999;
+      transition: left 0.15s ease-out, top 0.15s ease-out;
+    }
+
+    .sucesso {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .sucesso h2 {
+      color: #be185d;
+      font-size: 1.55rem;
+      margin-bottom: 10px;
+    }
+
+    .sucesso p {
+      color: #831843;
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    .confete {
+      position: fixed;
+      top: -20px;
+      font-size: 1.5rem;
+      animation: cair linear forwards;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    @keyframes cair {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-heart" style="top: 10%; left: 12%;">💖</div>
+  <div class="bg-heart" style="top: 75%; left: 10%; animation-delay: 1.5s;">💖</div>
+  <div class="bg-heart" style="top: 18%; right: 12%; animation-delay: 2.5s;">💖</div>
+  <div class="bg-heart" style="bottom: 15%; right: 15%; animation-delay: 1s;">💖</div>
+
+  <div class="card" id="telaPergunta">
+    <div class="emoji-topo">💌</div>
+    <h1>Vc vai me dar uma chance?</h1>
+
+    <p class="aviso" id="mensagemErro"></p>
+
+    <div class="botoes">
+      <button id="btnSim" type="button">Sim, eu vou! 💖</button>
+      <button id="btnNao" type="button">Não</button>
+    </div>
+  </div>
+
+  <div class="card sucesso" id="telaSucesso">
+    <div class="emoji-topo">🥰</div>
+    <h2>Garanto que vc não vai se arrepender</h2>
+    <p>Agora, já pode me mandar seu número e a gente continuar conversando? 💕</p>
+  </div>
+
+  <script>
+    const btnNao = document.getElementById('btnNao');
+    const btnSim = document.getElementById('btnSim');
+    const mensagemErro = document.getElementById('mensagemErro');
+    const telaPergunta = document.getElementById('telaPergunta');
+    const telaSucesso = document.getElementById('telaSucesso');
+
+    const frases = [
+      "Não é possível escolher a opção 'Não'! 👀",
+      "Essa opção está bloqueada no sistema 🔒",
+      "Erro: você não pode clicar em 'Não'👀",
+      "Só vale escolher o 'Sim' 💖",
+      "Tenta de novo, o 'Não' não funciona 🔒"
+    ];
+
+    let indiceFrase = 0;
+    let ultimoMovimento = 0;
+
+    function moverBotaoNao(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+
+
+      const agora = Date.now();
+      if (agora - ultimoMovimento < 180) return;
+      ultimoMovimento = agora;
+
+  
+      if (btnNao.parentElement !== document.body) {
+        const rect = btnNao.getBoundingClientRect();
+        document.body.appendChild(btnNao);
+        btnNao.style.position = 'fixed';
+        btnNao.style.left = rect.left + 'px';
+        btnNao.style.top = rect.top + 'px';
+      }
+
+      const larguraBotao = btnNao.offsetWidth || 90;
+      const alturaBotao = btnNao.offsetHeight || 48;
+
+      const margem = 16;
+      const maxX = Math.max(margem, window.innerWidth - larguraBotao - margem);
+      const maxY = Math.max(margem, window.innerHeight - alturaBotao - margem);
+
+      const novoX = Math.floor(Math.random() * (maxX - margem + 1)) + margem;
+      const novoY = Math.floor(Math.random() * (maxY - margem + 1)) + margem;
+
+      btnNao.style.left = novoX + 'px';
+      btnNao.style.top = novoY + 'px';
+
+      mensagemErro.textContent = frases[indiceFrase % frases.length];
+      indiceFrase++;
+      mensagemErro.classList.add('visivel');
+    }
+
+    btnNao.addEventListener('pointerenter', moverBotaoNao);
+    btnNao.addEventListener('pointerdown', moverBotaoNao);
+    btnNao.addEventListener('click', moverBotaoNao);
+
+    function soltarConfetes() {
+      const icones = ['💖', '💕', '✨', '💕', '💖'];
+      for (let i = 0; i < 35; i++) {
+        const confete = document.createElement('div');
+        confete.classList.add('confete');
+        confete.textContent = icones[Math.floor(Math.random() * icones.length)];
+        confete.style.left = Math.random() * 100 + 'vw';
+        confete.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        document.body.appendChild(confete);
+
+        setTimeout(() => confete.remove(), 4000);
+      }
+    }
+
+    btnSim.addEventListener('click', () => {
+      telaPergunta.style.display = 'none';
+      btnNao.style.display = 'none';
+      telaSucesso.style.display = 'block';
+      soltarConfetes();
+    });
+  </script>
+
+</body>
+</html>
